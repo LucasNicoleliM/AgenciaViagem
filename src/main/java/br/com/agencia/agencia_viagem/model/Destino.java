@@ -1,12 +1,27 @@
 package br.com.agencia.agencia_viagem.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "destinos")
 public class Destino {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
+
     private String localizacao;
+
     private String descricao;
+
     private double notaMedia;
+
     private int quantidadeAvaliacoes;
 
     public Destino() {

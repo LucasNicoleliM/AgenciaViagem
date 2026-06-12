@@ -1,51 +1,45 @@
 package br.com.agencia.agencia_viagem.service;
 
 import br.com.agencia.agencia_viagem.model.Destino;
+import br.com.agencia.agencia_viagem.repository.DestinoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class DestinoService {
 
-    private List<Destino> destinos = new ArrayList<>();
+    @Autowired
+    private DestinoRepository repository;
 
     public Destino cadastrar(Destino destino) {
-        destinos.add(destino);
-        return destino;
+        return repository.save(destino);
     }
 
     public List<Destino> listarTodos() {
-        return destinos;
+        return repository.findAll();
     }
 
     public Optional<Destino> buscarPorId(Long id) {
-        return destinos.stream()
-                .filter(d -> d.getId().equals(id))
-                .findFirst();
+        return repository.findById(id);
     }
 
     public List<Destino> pesquisar(String termo) {
 
-        List<Destino> resultado = new ArrayList<>();
+        List<Destino> resultado = repository.findByNomeContainingIgnoreCase(termo);
 
-        for (Destino destino : destinos) {
-
-            if (destino.getNome().toLowerCase().contains(termo.toLowerCase())
-                    || destino.getLocalizacao().toLowerCase().contains(termo.toLowerCase())) {
-
-                resultado.add(destino);
-            }
-        }
+        resultado.addAll(
+                repository.findByLocalizacaoContainingIgnoreCase(termo)
+        );
 
         return resultado;
     }
 
     public Destino avaliar(Long id, int nota) {
 
-        Optional<Destino> optional = buscarPorId(id);
+        Optional<Destino> optional = repository.findById(id);
 
         if (optional.isPresent()) {
 
@@ -65,7 +59,7 @@ public class DestinoService {
                     somaAtual / destino.getQuantidadeAvaliacoes()
             );
 
-            return destino;
+            return repository.save(destino);
         }
 
         return null;
@@ -73,8 +67,11 @@ public class DestinoService {
 
     public boolean excluir(Long id) {
 
-        return destinos.removeIf(
-                destino -> destino.getId().equals(id)
-        );
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        }
+
+        return false;
     }
 }
