@@ -2,7 +2,7 @@
 
 Projeto desenvolvido com Java e Spring Boot para o desafio da disciplina de Desenvolvimento de Aplicações Web.
 
-## Funcionalidades
+# Funcionalidades
 
 - Cadastro de destinos de viagem
 - Listagem de destinos
@@ -10,40 +10,92 @@ Projeto desenvolvido com Java e Spring Boot para o desafio da disciplina de Dese
 - Visualização de detalhes de um destino
 - Avaliação de destinos
 - Exclusão de destinos
+- Autenticação de usuários
+- Controle de acesso por perfil (ROLE_ADMIN e ROLE_USER)
 
-## Tecnologias Utilizadas
+# Tecnologias Utilizadas
 
 - Java 23
 - Spring Boot
+- Spring Data JPA
+- Spring Security
+- PostgreSQL
 - Maven
 
-## Estrutura do Projeto
+# Estrutura do Projeto
 
-```text
 src/main/java
+
 └── br/com/agencia/agencia_viagem
-    ├── AgenciaViagemApplication.java
-    ├── controller
-    │   └── DestinoController.java
-    ├── service
-    │   └── DestinoService.java
-    └── model
-        └── Destino.java
-```
 
-## Endpoints
+├── AgenciaViagemApplication.java
 
-### Cadastrar Destino
+├── config
+
+│ └── SecurityConfig.java
+
+├── controller
+
+│ └── DestinoController.java
+
+├── service
+
+│ ├── DestinoService.java
+
+│ └── UsuarioService.java
+
+├── repository
+
+│ ├── DestinoRepository.java
+
+│ └── UsuarioRepository.java
+
+└── model
+
+├── Destino.java
+
+└── Usuario.java
+
+# Banco de Dados
+
+A aplicação foi preparada para integração com PostgreSQL utilizando Spring Data JPA.
+
+Exemplo de configuração:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/agencia_viagem
+spring.datasource.username=postgres
+spring.datasource.password=postgres
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+Segurança
+
+A autenticação foi implementada com Spring Security.
+
+Perfis disponíveis:
+
+ROLE_ADMIN
+ROLE_USER
+
+As permissões são controladas através da classe:
+
+SecurityConfig.java
+
+Usuários são carregados através de:
+
+UsuarioRepository.java
+UsuarioService.java
+Endpoints
+Cadastrar Destino
 
 POST
 
-```http
 http://localhost:8080/destinos
-```
 
 Body:
 
-```json
 {
   "id": 1,
   "nome": "Gramado",
@@ -52,74 +104,48 @@ Body:
   "notaMedia": 0,
   "quantidadeAvaliacoes": 0
 }
-```
-
-### Listar Destinos
+Listar Destinos
 
 GET
 
-```http
 http://localhost:8080/destinos
-```
-
-### Buscar Destino por ID
+Buscar Destino por ID
 
 GET
 
-```http
 http://localhost:8080/destinos/{id}
-```
-
-### Pesquisar Destino
+Pesquisar Destino
 
 GET
 
-```http
 http://localhost:8080/destinos/pesquisar?termo=Gramado
-```
-
-### Avaliar Destino
+Avaliar Destino
 
 PATCH
 
-```http
 http://localhost:8080/destinos/{id}/avaliar?nota=10
-```
-
-### Excluir Destino
+Excluir Destino
 
 DELETE
 
-```http
 http://localhost:8080/destinos/{id}
-```
-
-## Executando o Projeto
+Executando o Projeto
 
 Clone o repositório:
 
-```bash
 git clone URL_DO_REPOSITORIO
-```
 
 Acesse a pasta:
 
-```bash
 cd agencia-viagem
-```
 
 Execute:
 
-```bash
 mvn spring-boot:run
-```
 
 A aplicação ficará disponível em:
 
-```text
 http://localhost:8080
-```
-
-## Autor
+Autor
 
 Lucas Nicoleli
